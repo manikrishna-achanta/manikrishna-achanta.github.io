@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><!-- Remove this line when the site is ready to be found through search. -->
+<meta name="description" content="Manikrishna Achanta: offensive security engineer and incoming PhD researcher in IoT security and federated intrusion detection. Penetration testing, firmware review and detection validation.">
+<title>Manikrishna Achanta — Offensive Security & IoT Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--surface:#e2e8ed;--ink:#10202e;--muted:#4a5b6a;--line:#c3cdd6;--accent:#b86a00;--node:#10202e;--link:#b86a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1822;--surface:#13242f;--ink:#e6edf2;--muted:#9fb0bd;--line:#26394a;--accent:#f0a93b;--node:#e6edf2;--link:#f0a93b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1822;--surface:#13242f;--ink:#e6edf2;--muted:#9fb0bd;--line:#26394a;--accent:#f0a93b;--node:#e6edf2;--link:#f0a93b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:15px}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav .name{color:var(--ink);font-weight:600}
+.hero{position:relative;padding:56px 0 72px;min-height:520px}
+#field{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .copy{position:relative;z-index:1;max-width:660px;pointer-events:none}
+.hero .copy a,.hero .copy .btn{pointer-events:auto}
+h1{font:400 clamp(40px,7vw,76px)/1.04 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin:0 0 24px}
+.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 30px}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font-weight:600;text-decoration:none;margin:0 10px 10px 0}
+.btn.main{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.main,.dk .btn.main{color:#10202e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.main{color:#10202e}}
+.btn.alt{border:1.5px solid var(--ink);color:var(--ink)}
+.status{font-size:15px;color:var(--muted);margin-top:18px}
+.hint{position:absolute;right:0;bottom:18px;z-index:1;font-size:13px;color:var(--muted);max-width:26ch;text-align:right}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:600 clamp(28px,4vw,40px)/1.15 "Newsreader",Georgia,serif;margin:0 0 20px;letter-spacing:-.01em}
+h3{font:600 20px/1.3 "Newsreader",Georgia,serif;margin:0 0 6px}
+p{margin:0 0 16px;max-width:68ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px;margin-top:28px}
+.cols p{font-size:16px;color:var(--muted)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .when{color:var(--muted);font-size:15px}
+.row p{margin:0;color:var(--muted);font-size:16px}
+.pull{font:italic 400 clamp(22px,3vw,30px)/1.35 "Newsreader",Georgia,serif;border-left:3px solid var(--accent);padding-left:20px;margin:28px 0;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{background:var(--surface);padding:4px 12px;border-radius:99px;font-size:14px}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.contact{font:400 clamp(26px,4vw,38px)/1.2 "Newsreader",Georgia,serif}
+@media(max-width:640px){.row{grid-template-columns:1fr}.hint{display:none}.hero{min-height:480px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="name">Manikrishna Achanta</span>
+<div class="links"><a href="#research">Research</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="copy">
+<h1>One device looks normal. A thousand together don’t.</h1>
+<p class="lede">I’m an offensive security engineer and incoming PhD researcher. I break into systems with permission, show clients what an attacker would do, and study how coordinated IoT devices can become a surveillance network.</p>
+<a class="btn main" href="#contact">Hire me for a security assessment</a><a class="btn alt" href="#research">Read my research</a>
+<p class="status">Admitted to the PhD programme at the University of Windsor. Open to freelance projects.</p>
+</div>
+<div class="hint">Move your cursor over the dots. Coordination shows up only when many nodes act together.</div>
+</header>
+
+<section id="research">
+<h2>Research: the Sanjaya Threat Matrix</h2>
+<p>Most IoT intrusion detection watches one device or gateway at a time. My research studies a harder case: an adversary coordinates cameras, speakers, sensors and routers into a covert surveillance network, where every device looks statistically normal and the threat only appears across devices.</p>
+<div class="pull">How can coordinated IoT surveillance be detected, attributed and explained while preserving user privacy and forensic reliability?</div>
+<div class="cols">
+<div><h3>Model the threat</h3><p>A six-phase attack lifecycle, from discovery to exfiltration, modelled at the traffic-pattern level in an isolated testbed. No deployable malware. The planned output is an open synthetic dataset.</p></div>
+<div><h3>Detect it, privately</h3><p>A federated intrusion detection system that learns across gateways without centralising raw traffic, with spatiotemporal correlation for synchronised low-volume behaviour.</p></div>
+<div><h3>Explain it to investigators</h3><p>Attribution of device role, tactic and motive, with SHAP-based evidence chains that a forensic reviewer can actually use.</p></div>
+</div>
+<div class="tags"><span>Federated learning</span><span>IoT security</span><span>Cyber forensics</span><span>Explainable AI</span><span>Privacy-preserving ML</span></div>
+<p style="margin-top:22px"><a href="#contact">Request the full proposal</a></p>
+</section>
+
+<section id="services">
+<h2>Security work for hire</h2>
+<p>Independent since 2023. I test like an attacker, report like an engineer, and stay to verify your fixes.</p>
+<div class="cols">
+<div><h3>Penetration testing</h3><p>Web apps, APIs, Android and iOS apps, thick clients and networks. Findings come with proof of exploit and a clear fix.</p></div>
+<div><h3>Certification readiness</h3><p>Technical assessment for audits such as CERT-In, including exploitation, report submission and remediation validation.</p></div>
+<div><h3>IoT and firmware review</h3><p>UART and JTAG access, firmware extraction and analysis, and protocol testing for connected devices.</p></div>
+<div><h3>Detection validation</h3><p>I run attacks, then check whether your logs caught them, using KQL in Microsoft Sentinel, plus Sigma and YARA rules.</p></div>
+<div><h3>Training and mentoring</h3><p>Hands-on courses in penetration testing and industrial security. 400+ students trained, SOC analysts mentored.</p></div>
+<div><h3>ISO/IEC 27001 audits</h3><p>Lead Auditor certified, so security findings also map to compliance requirements.</p></div>
+</div>
+<p style="margin-top:26px"><a class="btn main" href="mailto:achantamanikrishna@gmail.com?subject=Security%20project%20enquiry">Describe your project</a></p>
+</section>
+
+<section id="work">
+<h2>Selected work</h2>
+<div class="row"><div class="when">2023 – now<br>Independent</div><div><h3>CERT-In certification assessment</h3><p>Led the technical assessment for a firm: controlled exploitation, second-round audit clearance, final report and remediation validation. Also found authentication bypass, privilege escalation and remote code execution issues for enterprise clients, and reverse-engineered browser extensions for security and policy violations.</p></div></div>
+<div class="row"><div class="when">2023<br>Sustainable Living Lab</div><div><h3>Security rating from 10% to 80%</h3><p>Manual penetration testing drove a set of security controls that raised the organisation’s rating eightfold. Built simulated vulnerable environments for studying exploit chains.</p></div></div>
+<div class="row"><div class="when">2022 – 2023<br>TargetX Labs</div><div><h3>Android, iOS and web testing</h3><p>Found business-logic flaws and insecure APIs, tested EDR and XDR bypasses to expose detection gaps, and contributed Sigma and YARA detections.</p></div></div>
+<div class="row"><div class="when">2021<br>Infosys</div><div><h3>Reverse engineering and fraud forensics</h3><p>Reverse-engineered C/C++ executables to reconstruct attacker persistence logic. Traced financial fraud and website breaches through packet-level analysis.</p></div></div>
+<div class="row"><div class="when">Open source<br>GitHub</div><div><h3>Tools I use and publish</h3><p><a href="https://github.com/manikrishna-achanta/federated-iot-ids">federated-iot-ids</a>: the Sanjaya Threat Matrix baseline, a federated intrusion detector for IoT traffic. <a href="https://github.com/manikrishna-achanta/vuln-validator">vuln-validator</a>: scores CVE exploitability and measures how many actively exploited vulnerabilities have no matching Suricata or Snort rule. <a href="https://github.com/manikrishna-achanta/iot-firmware-analyzer">iot-firmware-analyzer</a>: firmware analysis that compares text scanning with ELF symbol checks to measure false positives. <a href="https://github.com/manikrishna-achanta/recon-automator">recon-automator</a>: pure-Python reconnaissance with a WHOIS and RDAP fallback chain.</p></div></div>
+<div class="row"><div class="when">Credentials</div><div><p>M.Tech Cyber Security, SASTRA University. Certified Ethical Hacker. ISO/IEC 27001 Lead Auditor. TCM Security mobile penetration testing. Red Teaming LLM Applications (DeepLearning.AI × Giskard). Certified LLM Security Professional. 2nd place, national CTF organised by the Territorial Army of India.</p></div></div>
+</section>
+
+<section id="contact">
+<h2>Let’s talk</h2>
+<p class="contact"><a href="mailto:achantamanikrishna@gmail.com">achantamanikrishna@gmail.com</a></p>
+<p>For freelance security work, research collaboration or supervision enquiries.</p>
+<p><a href="https://www.linkedin.com/in/achanta-manikrishna">LinkedIn</a> &nbsp; <a href="https://github.com/manikrishna-achanta">GitHub</a></p>
+</section>
+</div>
+<footer><div class="wrap">© 2026 Manikrishna Achanta. All security testing is performed with written authorisation.</div></footer>
+
+<script>
+(function(){
+var c=document.getElementById('field'),x=c.getContext('2d'),dots=[],W,H,mx=-999,my=-999,
+reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function col(){return getComputedStyle(document.documentElement).getPropertyValue('--node').trim()||'#10202e'}
+function acc(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#b86a00'}
+function size(){var r=c.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+dots=[];var g=44;for(var i=g/2;i<W;i+=g)for(var j=g/2;j<H;j+=g)dots.push({x:i+(Math.random()-.5)*14,y:j+(Math.random()-.5)*14,p:Math.random()*6.28});draw(0)}
+function draw(t){x.clearRect(0,0,W,H);var n=col(),a=acc(),R=130,act=[];
+x.globalAlpha=.22;x.fillStyle=n;
+for(var k=0;k<dots.length;k++){var d=dots[k],dx=d.x-mx,dy=d.y-my,near=dx*dx+dy*dy<R*R;
+if(near)act.push(d);x.beginPath();x.arc(d.x,d.y,1.6+(reduce?0:Math.sin(t/900+d.p)*.5),0,6.28);x.fill()}
+x.globalAlpha=1;x.strokeStyle=a;x.fillStyle=a;
+for(var i=0;i<act.length;i++){for(var j=i+1;j<act.length;j++){var p=act[i],q=act[j],dd=Math.hypot(p.x-q.x,p.y-q.y);
+if(dd<70){x.globalAlpha=(1-dd/70)*.7;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+x.globalAlpha=.9;x.beginPath();x.arc(act[i].x,act[i].y,3,0,6.28);x.fill()}
+x.globalAlpha=1}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+c.parentElement.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(reduce)draw(0)});
+c.parentElement.addEventListener('pointerleave',function(){mx=my=-999;if(reduce)draw(0)});
+addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){draw(0)});
+size();if(!reduce)requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
